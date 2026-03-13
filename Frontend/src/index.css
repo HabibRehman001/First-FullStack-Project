@@ -198,40 +198,124 @@
 }
 
 
-/* 
-Feed page css */
-.feed-section {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 20px;
-  height: 100%;
-  width: 100%;
-  background-color: #f0f2f5;
-  padding: 20px;
+/*
+Feed page css
+*/
+/* Feed Section */
+.feed_Section{
+    width: 100%;
+    max-width: 100%;
+    min-height: 100vh;
+    background: #f4f6f8;
+    padding: 40px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+    box-sizing: border-box;
 }
 
-.post-card {
-  background-color: white;
-  padding: 20px;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 400px;
-  margin-bottom: 20px;
+/* Feed title */
+.feed_Section h1{
+    font-size: 32px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    text-transform: capitalize;
 }
 
-.post-card img {
-  max-width: 100%;
-  border-radius: 8px;
-  margin-top: 10px;
+/* Post card */
+.post-card{
+    width: min(100%, 500px);
+    max-width: 500px;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 25px;
+    box-sizing: border-box;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    animation: fadeIn 0.5s ease forwards;
 }
 
-.post-card {
-  background-color: white;
-  padding: 20px;
+/* Hover effect */
+.post-card:hover{
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+/* Image */
+.post-card img{
+    width: 100%;
+    height: 320px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Caption */
+.post-card p{
+    padding: 15px 18px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #333;
+}
+
+/* Fade animation */
+@keyframes fadeIn{
+    from{
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Tablet */
+@media (max-width:768px){
+    .feed_Section{
+        padding: 30px 15px;
+    }
+
+    .feed_Section h1{
+        font-size: 26px;
+    }
+
+    .post-card img{
+        height: 260px;
+    }
+}
+
+/* Mobile */
+@media (max-width:480px){
+
+    .post-card{
+        border-radius: 10px;
+    }
+
+    .post-card img{
+        height: 220px;
+    }
+
+    .post-card p{
+        font-size: 14px;
+        padding: 12px;
+    }
+}
+
+.btn1{
+  height: 50px;
+  width: 200px;
+  background-color: rgba(99, 102, 241,0.5);
   border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  width: 400px;
-  margin-bottom: 20px;
+  border: none;
+  cursor: pointer;
+  padding: 12px 24px;
+  font-size: 16px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.btn1:hover{
+  transform: translateY(-6px);
+  background-color:rgb(99, 102, 241) ;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
 }
